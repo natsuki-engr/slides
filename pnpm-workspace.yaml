@@ -1,0 +1,15 @@
+packages:
+  - "*"
+
+allowBuilds:
+  esbuild: true
+  playwright-chromium: true
+  vue-demi: true
+
+catalog:
+  "@slidev/cli": 52.9.1
+  "@slidev/theme-default": ^0.25.0
+  "@slidev/theme-seriph": ^0.25.0
+  slidev-theme-light-icons: ^1.0.2
+  vue: ^3.5.39
+  playwright-chromium: ^1.61.1

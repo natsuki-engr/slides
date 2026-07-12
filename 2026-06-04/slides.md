@@ -45,8 +45,8 @@ Natsuki
 
 Inspired By Laravel Live Japan
 
-<!-- ![alt text](./title-marcel.png) -->
-<img src="./title-marcel.png" style="width: 80%" />
+<!-- ![alt text](/title-marcel.png) -->
+<img src="/title-marcel.png" style="width: 80%" />
 
 ---
 layout: center
@@ -93,7 +93,7 @@ layout: center
   style="width: 15em; position: absolute; top: 1em; right: 1em;"
 />
 
-<img v-click src="./scd-sample.png" />
+<img v-click src="/scd-sample.png" />
 
 <style>
   li {
@@ -106,8 +106,8 @@ layout: center
 # SuperCollider でOSCを受け取る
 
 <div style="display: flex; justify-content: space-between; align-items: flex-start;">
-  <img src="./scd-load-cmd.png" style="width: 48%;" />
-  <img src="./scd-play-cmd.png" style="width: 48%;" />
+  <img src="/scd-load-cmd.png" style="width: 48%;" />
+  <img src="/scd-play-cmd.png" style="width: 48%;" />
 </div>
 
 <p v-click>
@@ -190,13 +190,13 @@ $promise = $client->sendAsync(
 
 # 録音時のフロー
 
-<img src="./load-cmd.svg" style="width: 100%;" />
+<img src="/load-cmd.svg" style="width: 100%;" />
 
 ---
 
 # 再生時のフロー
 
-<img src="./play-cmd.svg" style="width: 100%;" />
+<img src="/play-cmd.svg" style="width: 100%;" />
 
 ---
 
@@ -253,7 +253,7 @@ $promise = $client->sendAsync(
 兵庫県から来ました
 </div>
 
-<img src="./port-tower.png" />
+<img src="/port-tower.png" />
 
 ---
 
