@@ -25,6 +25,7 @@ duration: 35min
 layout: center
 colorSchema: light
 twoslash: true
+lineNumbers: true
 ---
 
 # PHPでサンプリングパッドを作った
@@ -41,6 +42,10 @@ Natsuki
 
 ---
 
+<img src="./github-repo.jpeg" style="width: 80%; position: absolute; inset: 0; border: solid 1px black; margin: auto;" />
+
+---
+
 # なぜ作ろうと思ったか
 
 Inspired By Laravel Live Japan
@@ -53,8 +58,8 @@ layout: center
 ---
 
 <iframe
-  :width="560 * 1.3"
-  :height="315 * 1.3"
+  :width="560 * 1.6"
+  :height="315 * 1.6"
   src="https://www.youtube.com/embed/TR25AkhjiRc?si=jsSPP-c2PP_J9Tr1&amp;start=18988"
   title="YouTube video player"
   frameborder="0"
@@ -89,8 +94,8 @@ layout: center
   
 </div>
 <img
-  src="https://scsynth.org/uploads/default/original/1X/4727150d43766eb27cf9ab704c719659c3dbba80.png"
-  style="width: 15em; position: absolute; top: 1em; right: 1em;"
+  src="https://supercollider.github.io/assets/img/logo.svg"
+  style="width: 5em; position: absolute; top: 1em; right: 2em;"
 />
 
 <img v-click src="/scd-sample.png" />
@@ -154,6 +159,22 @@ OSCdef(\playSample, { |msg|
 }, '/play');
 ```
 -->
+
+---
+
+# SuperCollider でOSCを受け取る `/load` コマンド
+
+<div style="position: relative;">
+  <img src="./scd-load-cmd.png" style="width: 65%;" />
+  <div v-click style="position: absolute; border: solid 4px red; width: 5em; height: 2em; bottom: 1.4em; left: 4em;"></div>
+</div>
+
+
+---
+
+# SuperCollider でOSCを受け取る `/play` コマンド
+
+<img src="./scd-play-cmd.png" style="width: 65%;" />
 
 ---
 
