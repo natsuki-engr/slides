@@ -69,7 +69,17 @@ diffはCIで作る。どこかに置いて、PRから参照したい
 
 ---
 
-# Gitのカスタムref
+# Gitのrefは、ブランチだけじゃない
+
+- ref = コミットを指す名前。ブランチは `refs/heads/*`、タグは `refs/tags/*`
+- `refs/` の下には、自分で名前空間を作れる（例: `refs/vrt/pr-42`）
+- GitHubにもpushできて、リポジトリの権限が効く
+
+<img src="/custom-ref-diagram.svg" style="height: 330px; margin: 16px auto 0;" />
+
+---
+
+# カスタムrefに置くと
 
 `refs/vrt/pr-<N>` に画像を置く
 
@@ -77,10 +87,10 @@ diffはCIで作る。どこかに置いて、PRから参照したい
 - 通常のclone・fetchは、`refs/heads/*` とタグしか取らない
 - 5MBの画像1枚で、通常のcloneの `.git` を比べた
 
-| 置き場所 | `.git` |
+| 置き場所 | 通常cloneの `.git` |
 | --- | --- |
-| カスタムref | 120KB |
-| 別ブランチ | 約5MB |
+| カスタムref | 増えない（画像は来ない） |
+| 別ブランチ | 約5MB増える（画像ごと来る） |
 
 URLは `blob/<コミットSHA>/…?raw=true`。権限はリポジトリのものがそのまま効く
 
@@ -88,21 +98,7 @@ URLは `blob/<コミットSHA>/…?raw=true`。権限はリポジトリのもの
 
 # before / after は、置かなくていい
 
-```mermaid {scale: 0.7}
-flowchart LR
-  subgraph repo[コミットにある]
-    B[before]
-    A[after]
-  end
-  subgraph ci[CIで作る]
-    D[diff]
-    R[全件レポート]
-  end
-  B --> C[PRコメント]
-  A --> C
-  D --> C
-  R --> C
-```
+<img src="/before-after-placement.svg" style="height: 375px; margin: 8px auto 12px;" />
 
 置き場所が要るのは、**CIで作るdiffとレポートだけ**
 
@@ -110,10 +106,18 @@ flowchart LR
 
 # 件数が多いとき
 
-- コメントに載せるのは、4件まで
-- 残りは、件数と、全件レポート（Markdown、50件ごと）へのリンク
-
-<img src="/vrt-comment-many.png" style="height: 320px; margin: 24px auto 0; border: solid 1px #ccc;" />
+<div style="display: flex; gap: 40px; align-items: flex-start; margin-top: 8px;">
+  <div style="flex: 1;">
+    <ul>
+      <li>コメントに載せるのは、4件まで</li>
+      <li>残りは、件数と、全件レポート（Markdown、50件ごと）へのリンク</li>
+    </ul>
+    <div style="font-size: 20px; font-weight: 700; margin: 28px 0 10px;">コメント末尾の拡大</div>
+    <img src="/vrt-comment-many-links.png" style="width: 100%; border: solid 2px #0072B2;" />
+    <div style="font-size: 20px; margin-top: 12px;">全件レポート（Markdown、50件ごと）へのリンク</div>
+  </div>
+  <img src="/vrt-comment-many.png" style="height: 440px; border: solid 1px #ccc;" />
+</div>
 
 ---
 layout: center
@@ -121,11 +125,9 @@ layout: center
 
 # ところが
 
-記事を書いている間に、
+記事を書いている間に、2026-12-15、GitHubが **Pull request artifacts** を公開プレビューにした
 
-# 2026-12-15
-
-GitHubが **Pull request artifacts** を公開プレビューにした
+<img src="/github-pr-artifacts-blog.png" style="height: 280px; margin: 24px auto 0; border: solid 1px #ccc;" />
 
 ---
 
@@ -141,6 +143,8 @@ PRに「Artifacts」タブが付く。MarkdownかHTMLを、PRに紐づけて置�
   - 1つ約16MBまで。大きいartifactが並ぶと、タブが開けない
 - **Markdownなら、画像が出る**
   - `gh pr-artifact publish --attach` で、画像が `user-attachments` のURLになる
+
+<div style="font-size: 18px; margin-top: 20px;">色々詳細に試している記事: <a href="https://zenn.dev/peoplex_blog/articles/github-pr-artifacts">GitHub の新機能 PR artifacts を色々試してみた</a>（PeopleX）<br><span style="font-size: 15px;">https://zenn.dev/peoplex_blog/articles/github-pr-artifacts</span></div>
 
 ---
 

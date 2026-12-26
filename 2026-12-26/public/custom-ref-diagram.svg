@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" font-family="'Noto Sans CJK JP','Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif">
+  <rect width="1280" height="640" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#444444"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#0072B2"/>
+    </marker>
+  </defs>
+
+  <!-- left: access sources -->
+  <g>
+    <rect x="30" y="70" width="330" height="150" rx="16" fill="#f4f4f5" stroke="#a1a1aa" stroke-width="2"/>
+    <text x="195" y="135" text-anchor="middle" font-size="34" font-weight="700" fill="#18181b">通常の clone / fetch</text>
+    <text x="195" y="182" text-anchor="middle" font-size="27" fill="#52525b">手元に取ってくるもの</text>
+  </g>
+  <g>
+    <rect x="30" y="420" width="330" height="150" rx="16" fill="#e8f3fa" stroke="#0072B2" stroke-width="2.5"/>
+    <text x="195" y="485" text-anchor="middle" font-size="30" font-weight="700" fill="#18181b">PRコメントの画像URL</text>
+    <text x="195" y="532" text-anchor="middle" font-size="27" fill="#52525b">ブラウザで開くもの</text>
+  </g>
+
+  <!-- middle: refs -->
+  <text x="830" y="42" text-anchor="middle" font-size="28" font-weight="700" fill="#52525b">リポジトリの中の ref</text>
+
+  <g>
+    <rect x="560" y="60" width="540" height="130" rx="16" fill="#ffffff" stroke="#71717a" stroke-width="2.5"/>
+    <text x="600" y="118" font-size="38" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#18181b">refs/heads/main</text>
+    <text x="600" y="162" font-size="29" fill="#52525b">ブランチ</text>
+  </g>
+  <g>
+    <rect x="560" y="225" width="540" height="130" rx="16" fill="#ffffff" stroke="#71717a" stroke-width="2.5"/>
+    <text x="600" y="283" font-size="38" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#18181b">refs/tags/v1.0</text>
+    <text x="600" y="327" font-size="29" fill="#52525b">タグ</text>
+  </g>
+  <g>
+    <rect x="560" y="390" width="540" height="170" rx="16" fill="#e8f3fa" stroke="#0072B2" stroke-width="5"/>
+    <text x="600" y="458" font-size="40" font-weight="700" font-family="ui-monospace,'SF Mono',Menlo,Consolas,monospace" fill="#005a8c">refs/vrt/pr-42</text>
+    <text x="600" y="510" font-size="31" font-weight="700" fill="#18181b">カスタムref（ここに画像を置く）</text>
+  </g>
+
+  <!-- arrows: clone/fetch -->
+  <path d="M 365 110 C 450 110, 470 125, 552 125" fill="none" stroke="#444444" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M 365 160 C 450 190, 470 270, 552 285" fill="none" stroke="#444444" stroke-width="4" marker-end="url(#arrow)"/>
+  <path d="M 365 205 C 450 300, 470 420, 552 460" fill="none" stroke="#b91c1c" stroke-width="4" stroke-dasharray="10 9"/>
+  <g stroke="#b91c1c" stroke-width="7" stroke-linecap="round">
+    <line x1="448" y1="330" x2="478" y2="360"/>
+    <line x1="478" y1="330" x2="448" y2="360"/>
+  </g>
+  <text x="463" y="405" text-anchor="middle" font-size="26" font-weight="700" fill="#b91c1c">来ない</text>
+
+  <!-- arrow: PR comment URL -->
+  <path d="M 365 495 L 552 495" fill="none" stroke="#0072B2" stroke-width="5" marker-end="url(#arrow-blue)"/>
+  <circle cx="463" cy="452" r="17" fill="none" stroke="#0072B2" stroke-width="5"/>
+</svg>
