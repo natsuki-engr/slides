@@ -7,7 +7,7 @@ allowBuilds:
   vue-demi: true
 
 catalog:
-  "@slidev/cli": 52.9.1
+  "@slidev/cli": 53.5.2
   "@slidev/theme-default": ^0.25.0
   "@slidev/theme-seriph": ^0.25.0
   slidev-theme-light-icons: ^1.0.2
